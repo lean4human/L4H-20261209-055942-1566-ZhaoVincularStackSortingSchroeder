@@ -24,6 +24,30 @@
           "value": "该公式精确统计经过邻接模式栈后能由普通栈排序排成升序的输入排列，将这一由栈操作定义的排序类与大施罗德数列联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty input precedes the shifted sequence in the paper's computed list. For n = 1 the count is one and the index is zero. Stacks of size below three accept the next entry whenever the proposed size is still below three.",
+        "correspondence": {
+          "conclusion": "The cardinality of the resulting class is Nat.largeSchroder (n − 1) for every positive length, as in the conjecture's displayed formula.",
+          "correspondence": "Top-first lists and zero-based offsets give the same selected positions, values and stack transitions. Avoidance of classical 231 gives the sorting class by Lemma 3.1, and Set.ncard counts its finite members.",
+          "definitions": "Section 2.1 reads the underline as adjacency. The stack branches on avoidance after pushing, then retries after a pop. Lemma 3.1 identifies the ordinary stack-sort criterion with classical 231 avoidance.",
+          "hypotheses": "The length is any positive integer, with all permutations of the integers from one through n eligible for the class. The output test uses the stated stack map.",
+          "reviewer": "site-review-B-9Geq1S07BWS16AvgWFfJ_uh7JmKrdxm5WXej7-tTc",
+          "scope": "The review covers the entire positive-length count in Conjecture 3.30, with authorship from the v1 preprint and proof credit assigned to the cited TrureTuring theorem.",
+          "source_statement": "Zhao, arXiv:2410.17057v1, §3.2, Conjecture 3.30, printed and PDF page 11, gives |Sort_n(SC_(23-1))| = S_(n−1)."
+        },
+        "dependencies": "The correspondence takes the right-greedy rule and vincular notation from §§1–2 and the output criterion from Lemma 3.1. Mathlib supplies Set.ncard and A006318. The proof is separately verified from its fixed source.",
+        "domains": "List.range' 1 n fixes the n distinct values one through n. The use of positive natural n matches positive integer lengths. All relevant getD lookups are bounded.",
+        "evidence": {
+          "audit_sha256": "457de72f8d31a89048cb985863f25f6d4a6342743bc2874a6f01aca3845473bc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e0d8dfbd50ef04f18c0dc85b606fe0d959dc9fe11148e892f5dd91a6d25c1f36"
+        },
+        "nonvacuity": "At length one the input [1] is sortable, and at length two both permutations are sortable. Zhao also gives both a sortable and a nonsortable input in Proposition 3.29.",
+        "preparer": "site-publication-7846cdb7d42a7fc5354eb10721e1a5f967f3a986",
+        "reviewer": "site-review-B-9Geq1S07BWS16AvgWFfJ_uh7JmKrdxm5WXej7-tTc",
+        "source_sha256": "77e0a324db74d7193187cdb0f94b9673a6c85eaefa676caff043b6834179a6f0",
+        "target_digest": "45d2144ee6baf96b6bc86f290894c16720a669d661aa4f2e99665760bee790d7"
+      },
       "source": {
         "authors": [
           "William Zhao"
@@ -34,7 +58,7 @@
         "revision": "7846cdb7d42a7fc5354eb10721e1a5f967f3a986",
         "sha256": "77e0a324db74d7193187cdb0f94b9673a6c85eaefa676caff043b6834179a6f0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "45d2144ee6baf96b6bc86f290894c16720a669d661aa4f2e99665760bee790d7"
     }
   }
