@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-055942-1566-ZhaoVincularStackSortingSchroeder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 1$ and let $\\pi$ be a permutation of $\\{1,\\ldots,n\\}$. Process $\\pi$ from left to right with an initially empty stack. A stack word $w$, read from top to bottom, contains the vincular pattern $23\\!-\\!1$ if there are positions $i,i+1,k$ with $i+1<k$ and $w_k<w_i<w_{i+1}$.\n\nPush the next input entry whenever the resulting stack avoids $23\\!-\\!1$. Otherwise, pop the top entry to the output and retry the same input entry. Once the input is exhausted, pop the remaining stack to the output. Write $\\operatorname{SC}_{23\\!-\\!1}(\\pi)$ for the output.\n\nLet $\\operatorname{Sort}_n(\\operatorname{SC}_{23\\!-\\!1})$ consist of the permutations whose output avoids the classical pattern $231$. Thus, for an output $v$, there are no positions $i<j<k$ with $v_k<v_i<v_j$.\n\nProve or disprove that for every integer $n\\ge 1$,\n$$\n\\bigl|\\operatorname{Sort}_n(\\operatorname{SC}_{23\\!-\\!1})\\bigr|=S_{n-1},\n$$\nwhere $S_m$ is the $m$th large Schröder number.",
+          "title": "Large Schröder numbers for 23-1-avoiding stack sorting (Zhao’s Conjecture 3.30)",
+          "value": "The formula counts the inputs to a vincular-pattern stack that can be sorted by a subsequent ordinary stack sort. It identifies a sorting class defined by the stack dynamics with the large Schröder enumeration."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 1$，$\\pi$ 是 $\\{1,\\ldots,n\\}$ 的一个排列。从左到右将 $\\pi$ 输入一个初始为空的栈。将栈中的序列 $w$ 从栈顶向栈底读出。若存在位置 $i,i+1,k$ 满足 $i+1<k$ 和 $w_k<w_i<w_{i+1}$，就称该序列含有邻接模式 $23\\!-\\!1$。\n\n若下一个输入元素入栈后仍避免 $23\\!-\\!1$，就将其压入栈。否则，将栈顶元素弹至输出序列，再尝试压入同一输入元素。输入用尽后，依次弹出栈中剩余的元素。将所得输出记作 $\\operatorname{SC}_{23\\!-\\!1}(\\pi)$。\n\n设 $\\operatorname{Sort}_n(\\operatorname{SC}_{23\\!-\\!1})$ 由输出避免经典模式 $231$ 的排列组成。也就是说，输出序列 $v$ 中不存在满足 $v_k<v_i<v_j$ 的位置 $i<j<k$。\n\n证明或否证对每个整数 $n\\ge 1$ 都有\n$$\n\\bigl|\\operatorname{Sort}_n(\\operatorname{SC}_{23\\!-\\!1})\\bigr|=S_{n-1},\n$$\n其中 $S_m$ 是第 $m$ 个大施罗德数。",
+          "title": "避免 23-1 的栈排序类的大施罗德数计数（Zhao 猜想 3.30）",
+          "value": "该公式精确统计经过邻接模式栈后能由普通栈排序排成升序的输入排列，将这一由栈操作定义的排序类与大施罗德数列联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "William Zhao"
+        ],
+        "locator": "arXiv:2410.17057v1, §3.2, Conjecture 3.30, printed p. 11 (PDF page 11).",
+        "path": "README.md",
+        "prior_credit": "William Zhao posed the count in Conjecture 3.30 after giving a mesh-pattern characterization of the class in Theorem 3.28. The cited TrureTuring theorem proves the exact count for every positive length.",
+        "revision": "7846cdb7d42a7fc5354eb10721e1a5f967f3a986",
+        "sha256": "77e0a324db74d7193187cdb0f94b9673a6c85eaefa676caff043b6834179a6f0"
+      },
+      "state": "preparing",
+      "target_digest": "45d2144ee6baf96b6bc86f290894c16720a669d661aa4f2e99665760bee790d7"
+    }
+  }
 }
