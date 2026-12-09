@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ and let $\\pi$ be a permutation of $\\{1,\\ldots,n\\}$. Process $\\pi$ from left to right with an initially empty stack. A stack word $w$, read from top to bottom, contains the vincular pattern $23\\!-\\!1$ if there are positions $i,i+1,k$ with $i+1<k$ and $w_k<w_i<w_{i+1}$.",
+      "id": "permutation-and-vincular-pattern",
+      "lean_fragment": "def zhaoContains23Dash1 (stack : List ℕ) : Prop :=\n  ∃ i < stack.length, ∃ k < stack.length,\n    i + 1 < k ∧ stack.getD i 0 < stack.getD (i + 1) 0 ∧\n      stack.getD k 0 < stack.getD i 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Push the next input entry whenever the resulting stack avoids $23\\!-\\!1$. Otherwise, pop the top entry to the output and retry the same input entry. Once the input is exhausted, pop the remaining stack to the output. Write $\\operatorname{SC}_{23\\!-\\!1}(\\pi)$ for the output.",
+      "id": "right-greedy-stack-map",
+      "lean_fragment": "def zhaoPush (x : ℕ) : List ℕ → List ℕ × List ℕ\n  | [] => ([], [x])\n  | top :: rest =>\n    if zhaoContains23Dash1 (x :: top :: rest) then\n      let next := zhaoPush x rest\n      (top :: next.1, next.2)\n    else ([], x :: top :: rest)\n\n/-- Process the input from left to right, then pop the remaining stack. -/\ndef zhaoProcess : List ℕ → List ℕ → List ℕ\n  | [], stack => stack\n  | x :: input, stack =>\n    let next := zhaoPush x stack\n    next.1 ++ zhaoProcess input next.2\n\n/-- The right-greedy stack map starts with an empty stack. -/\ndef zhaoStack23Dash1 (permutation : List ℕ) : List ℕ :=\n  zhaoProcess permutation []",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\operatorname{Sort}_n(\\operatorname{SC}_{23\\!-\\!1})$ consist of the permutations whose output avoids the classical pattern $231$. Thus, for an output $v$, there are no positions $i<j<k$ with $v_k<v_i<v_j$.",
+      "id": "sorting-class-membership",
+      "lean_fragment": "def zhaoContains231 (word : List ℕ) : Prop :=\n  ∃ i j k, i < j ∧ j < k ∧ k < word.length ∧\n    word.getD k 0 < word.getD i 0 ∧ word.getD i 0 < word.getD j 0\n\ndef zhaoSortable (n : ℕ) : Set (List ℕ) :=\n  {permutation | permutation.Perm (List.range' 1 n) ∧\n    ¬ zhaoContains231 (zhaoStack23Dash1 permutation)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that for every integer $n\\ge 1$,\n$$\n\\bigl|\\operatorname{Sort}_n(\\operatorname{SC}_{23\\!-\\!1})\\bigr|=S_{n-1},\n$$\nwhere $S_m$ is the $m$th large Schröder number.",
+      "id": "universal-cardinality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → (zhaoSortable n).ncard = Nat.largeSchroder (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The length is a positive integer. The large Schröder numbers (OEIS A006318) are indexed by $S_0=1$ and\n$$\nS_{m+1}=S_m+\\sum_{r=0}^{m} S_r S_{m-r}\\qquad(m\\ge 0).\n$$",
+      "id": "large-schroder-indexing",
+      "lean_fragment": "Nat.largeSchroder (n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7846cdb7d42a7fc5354eb10721e1a5f967f3a986",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture asks for the exact count of inputs that this stack sends to classical 231-avoiding permutations, of every positive length.",
+      "credit": "William Zhao posed the count in Conjecture 3.30 of arXiv:2410.17057v1. TrureTuring's VincularStackSort.result proves the full equality in Lean.",
+      "motivation": "Zhao computed the first sorting-class counts for the stack avoiding 23-1 and observed their agreement with A006318 at positive lengths.",
+      "statement": "Let $n\\ge 1$ and let $\\pi$ be a permutation of $\\{1,\\ldots,n\\}$. Process $\\pi$ from left to right with an initially empty stack. A stack word $w$, read from top to bottom, contains the vincular pattern $23\\!-\\!1$ if there are positions $i,i+1,k$ with $i+1<k$ and $w_k<w_i<w_{i+1}$.\n\nPush the next input entry whenever the resulting stack avoids $23\\!-\\!1$. Otherwise, pop the top entry to the output and retry the same input entry. Once the input is exhausted, pop the remaining stack to the output. Write $\\operatorname{SC}_{23\\!-\\!1}(\\pi)$ for the output.\n\nLet $\\operatorname{Sort}_n(\\operatorname{SC}_{23\\!-\\!1})$ consist of the permutations whose output avoids the classical pattern $231$. Thus, for an output $v$, there are no positions $i<j<k$ with $v_k<v_i<v_j$.\n\nProve or disprove that for every integer $n\\ge 1$,\n$$\n\\bigl|\\operatorname{Sort}_n(\\operatorname{SC}_{23\\!-\\!1})\\bigr|=S_{n-1},\n$$\nwhere $S_m$ is the $m$th large Schröder number.",
+      "title": "Large Schröder numbers for 23-1-avoiding stack sorting (Zhao’s Conjecture 3.30)"
+    },
+    "zh": {
+      "contribution": "该猜想要求对每个正整数长度，精确统计经过这一个栈后输出避免经典模式 231 的输入排列。",
+      "credit": "William Zhao 在 arXiv:2410.17057v1 猜想 3.30 提出计数问题。所引 TrureTuring 定理给出完整的 Lean 证明。",
+      "motivation": "Zhao 计算了避免邻接模式 23-1 的栈排序类前几项，并发现其正长度计数与 A006318 相符。",
+      "statement": "设 $n\\ge 1$，$\\pi$ 是 $\\{1,\\ldots,n\\}$ 的一个排列。从左到右将 $\\pi$ 输入一个初始为空的栈。将栈中的序列 $w$ 从栈顶向栈底读出。若存在位置 $i,i+1,k$ 满足 $i+1<k$ 和 $w_k<w_i<w_{i+1}$，就称该序列含有邻接模式 $23\\!-\\!1$。\n\n若下一个输入元素入栈后仍避免 $23\\!-\\!1$，就将其压入栈。否则，将栈顶元素弹至输出序列，再尝试压入同一输入元素。输入用尽后，依次弹出栈中剩余的元素。将所得输出记作 $\\operatorname{SC}_{23\\!-\\!1}(\\pi)$。\n\n设 $\\operatorname{Sort}_n(\\operatorname{SC}_{23\\!-\\!1})$ 由输出避免经典模式 $231$ 的排列组成。也就是说，输出序列 $v$ 中不存在满足 $v_k<v_i<v_j$ 的位置 $i<j<k$。\n\n证明或否证对每个整数 $n\\ge 1$ 都有\n$$\n\\bigl|\\operatorname{Sort}_n(\\operatorname{SC}_{23\\!-\\!1})\\bigr|=S_{n-1},\n$$\n其中 $S_m$ 是第 $m$ 个大施罗德数。",
+      "title": "避免 23-1 的栈排序类的大施罗德数计数（Zhao 猜想 3.30）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-055942-1566-ZhaoVincularStackSortingSchroeder",
+  "review_scope": {
+    "boundary_cases": "The empty input precedes the shifted sequence in the paper's computed list. For n = 1 the count is one and the index is zero. Stacks of size below three accept the next entry whenever the proposed size is still below three.",
+    "correspondence": {
+      "conclusion": "The cardinality of the resulting class is Nat.largeSchroder (n − 1) for every positive length, as in the conjecture's displayed formula.",
+      "correspondence": "Top-first lists and zero-based offsets give the same selected positions, values and stack transitions. Avoidance of classical 231 gives the sorting class by Lemma 3.1, and Set.ncard counts its finite members.",
+      "definitions": "Section 2.1 reads the underline as adjacency. The stack branches on avoidance after pushing, then retries after a pop. Lemma 3.1 identifies the ordinary stack-sort criterion with classical 231 avoidance.",
+      "hypotheses": "The length is any positive integer, with all permutations of the integers from one through n eligible for the class. The output test uses the stated stack map.",
+      "reviewer": "site-review-B-9Geq1S07BWS16AvgWFfJ_uh7JmKrdxm5WXej7-tTc",
+      "scope": "The review covers the entire positive-length count in Conjecture 3.30, with authorship from the v1 preprint and proof credit assigned to the cited TrureTuring theorem.",
+      "source_statement": "Zhao, arXiv:2410.17057v1, §3.2, Conjecture 3.30, printed and PDF page 11, gives |Sort_n(SC_(23-1))| = S_(n−1)."
+    },
+    "dependencies": "The correspondence takes the right-greedy rule and vincular notation from §§1–2 and the output criterion from Lemma 3.1. Mathlib supplies Set.ncard and A006318. The proof is separately verified from its fixed source.",
+    "domains": "List.range' 1 n fixes the n distinct values one through n. The use of positive natural n matches positive integer lengths. All relevant getD lookups are bounded.",
+    "nonvacuity": "At length one the input [1] is sortable, and at length two both permutations are sortable. Zhao also gives both a sortable and a nonsortable input in Proposition 3.29.",
+    "preparer": "site-publication-7846cdb7d42a7fc5354eb10721e1a5f967f3a986",
+    "reviewer": "site-review-B-9Geq1S07BWS16AvgWFfJ_uh7JmKrdxm5WXej7-tTc",
+    "source_sha256": "77e0a324db74d7193187cdb0f94b9673a6c85eaefa676caff043b6834179a6f0",
+    "target_digest": "45d2144ee6baf96b6bc86f290894c16720a669d661aa4f2e99665760bee790d7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "William Zhao"
+    ],
+    "locator": "arXiv:2410.17057v1, §3.2, Conjecture 3.30, printed p. 11 (PDF page 11).",
+    "path": "README.md",
+    "prior_credit": "William Zhao posed the count in Conjecture 3.30 after giving a mesh-pattern characterization of the class in Theorem 3.28. The cited TrureTuring theorem proves the exact count for every positive length.",
+    "revision": "7846cdb7d42a7fc5354eb10721e1a5f967f3a986",
+    "sha256": "77e0a324db74d7193187cdb0f94b9673a6c85eaefa676caff043b6834179a6f0"
+  },
+  "source_digest": "77e0a324db74d7193187cdb0f94b9673a6c85eaefa676caff043b6834179a6f0",
+  "sources": {
+    "README.md": {
+      "sha256": "77e0a324db74d7193187cdb0f94b9673a6c85eaefa676caff043b6834179a6f0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Set.Card\nimport Mathlib.Combinatorics.Enumerative.Schroder\n\n/-- In a stack read from top to bottom, the entries playing 2 and 3 are adjacent. -/\ndef zhaoContains23Dash1 (stack : List ℕ) : Prop :=\n  ∃ i < stack.length, ∃ k < stack.length,\n    i + 1 < k ∧ stack.getD i 0 < stack.getD (i + 1) 0 ∧\n      stack.getD k 0 < stack.getD i 0\n\ninstance (stack : List ℕ) : Decidable (zhaoContains23Dash1 stack) := by\n  unfold zhaoContains23Dash1\n  infer_instance\n\n/-- Push the next input when the new stack avoids 23-1. Otherwise pop and retry.\nThe first component lists the popped entries in output order. -/\ndef zhaoPush (x : ℕ) : List ℕ → List ℕ × List ℕ\n  | [] => ([], [x])\n  | top :: rest =>\n    if zhaoContains23Dash1 (x :: top :: rest) then\n      let next := zhaoPush x rest\n      (top :: next.1, next.2)\n    else ([], x :: top :: rest)\n\n/-- Process the input from left to right, then pop the remaining stack. -/\ndef zhaoProcess : List ℕ → List ℕ → List ℕ\n  | [], stack => stack\n  | x :: input, stack =>\n    let next := zhaoPush x stack\n    next.1 ++ zhaoProcess input next.2\n\n/-- The right-greedy stack map starts with an empty stack. -/\ndef zhaoStack23Dash1 (permutation : List ℕ) : List ℕ :=\n  zhaoProcess permutation []\n\n/-- In the output, classical 231 allows any three positions in increasing order. -/\ndef zhaoContains231 (word : List ℕ) : Prop :=\n  ∃ i j k, i < j ∧ j < k ∧ k < word.length ∧\n    word.getD k 0 < word.getD i 0 ∧ word.getD i 0 < word.getD j 0\n\ndef zhaoSortable (n : ℕ) : Set (List ℕ) :=\n  {permutation | permutation.Perm (List.range' 1 n) ∧\n    ¬ zhaoContains231 (zhaoStack23Dash1 permutation)}\n\n/-- William Zhao, Conjecture 3.30 of arXiv:2410.17057v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → (zhaoSortable n).ncard = Nat.largeSchroder (n - 1)\n",
+    "state": "preparing",
+    "target_digest": "45d2144ee6baf96b6bc86f290894c16720a669d661aa4f2e99665760bee790d7"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inequalities i + 1 < k < stack.length place all three positions in range, so getD never reads its default. Stacks of length below three contain no such occurrence.",
+      "clause": "permutation-and-vincular-pattern",
+      "conclusion": "An occurrence in Zhao's stack word gives the two Lean witnesses after subtracting one from the printed positions. A Lean witness yields the required adjacent first two entries and a strictly later smallest entry.",
+      "definitions": "The PDF at Conjecture 3.30 underlines exactly 2 and 3. In a top-to-bottom word the selected values must have relative ranks 2, 3, 1, so w[k] < w[i] < w[i+1] with i+1 < k.",
+      "dependencies": "Section 2.1 gives the adjacency convention for the underlined terms. The bounded decidable instance tests exactly the existential comparisons of the frozen definition.",
+      "hypotheses": "The input consists of distinct values 1 through n, expressed by List.Perm (List.range' 1 n) in zhaoSortable. The stack predicate is defined on any list of naturals and is used on stacks formed from those inputs.",
+      "nonvacuity": "The stack [2, 3, 1] contains the pattern at zero-based positions 0, 1, 2. In [2, 4, 3, 1] the top pair 2, 4 and later 1 also witness it.",
+      "quantifiers": "Section 1 takes a permutation of one through n, and §2.1 on pages 3–4 tests containment by an existential choice of subsequence positions. Lean chooses i and k and determines the middle position as i + 1.",
+      "scope_and_credit": "This is William Zhao's vincular pattern from Conjecture 3.30 in arXiv:2410.17057v1. Adjacency is imposed between the first two roles only, with an unrestricted gap before the third.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty stack accepts x because a singleton cannot contain the pattern. An exhausted input returns the current top-first stack as the remaining output.",
+      "clause": "right-greedy-stack-map",
+      "conclusion": "Induction on the current stack shows that zhaoPush returns exactly the pops before the first legal push. Induction on input then gives the right-greedy output order, including the final top-to-bottom pops.",
+      "definitions": "The top-first list represents the stack, x :: top :: rest represents the proposed push, and the pair records chronological pops and the resulting stack. SC begins as zhaoProcess permutation [].",
+      "dependencies": "The rule comes from the right-greedy construction in §1 and §2.1, combined with the bounded containment predicate. Push and pop move entries between the three sequences and preserve their total multiset.",
+      "hypotheses": "The decision is evaluated against the proposed stack. Each rejected push pops one current top and retries the same x, and every accepted push leaves a stack avoiding the prescribed pattern.",
+      "nonvacuity": "Zhao's Proposition 3.29 on page 11 gives SC(25314) = 54132 and SC(2413) = 3142. Both computations were checked on the frozen Lean map.",
+      "quantifiers": "For each next element, zhaoPush recurses on a shorter current stack until it can push. zhaoProcess recurses on the remaining input after consuming exactly one element.",
+      "scope_and_credit": "The map is Zhao's single stack avoiding 23-1. The ordinary stack sort s in §3 is represented through its output criterion in the sorting-class clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bounds i < j < k < word.length guarantee each lookup is valid. Every output of length one or two avoids 231, so the two shortest positive levels contain all their permutations.",
+      "clause": "sorting-class-membership",
+      "conclusion": "The forbidden triple in zhaoContains231 is exactly a classical occurrence. Its negation is equivalent to membership in Av(231), giving the same class as the composition in §3.",
+      "definitions": "Section 3 defines Sort by sorting to the identity under s after SC. Lemma 3.1 on page 4 identifies the inputs sorted by s with classical Av(231). A 231 triple has values v[k] < v[i] < v[j].",
+      "dependencies": "This step uses Zhao's statement of Knuth's 231 criterion as Lemma 3.1. Theorem 3.28 gives a separate characterization of the same input class by avoiding 1324 and the mesh pattern mu2413.",
+      "hypotheses": "List.Perm (List.range' 1 n) enforces the underlying permutation. Because SC moves each input entry to the output once, its output remains a permutation and the criterion of Lemma 3.1 applies.",
+      "nonvacuity": "Proposition 3.29 supplies a sortable input 25314 and a nonsortable input 2413 at their respective lengths. The second output, 3142, has 231 at zero-based positions 0, 2, 3.",
+      "quantifiers": "For each positive n the class contains precisely those permutations of [n] for which no increasing triple of output positions satisfies the two strict value inequalities.",
+      "scope_and_credit": "Zhao studies this sorting class in §3.2. Classical output avoidance uses arbitrary increasing positions, while the adjacency restriction remains in the first stack's rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The list printed before the conjecture starts at n = 0 and includes the empty input. The shifted Schröder formula begins at n = 1, where the only permutation [1] gives one.",
+      "clause": "universal-cardinality",
+      "conclusion": "The target requires equality of the full sorting-class cardinality with the large Schröder number of index n−1 for every positive n, exactly the equality shown on PDF page 11.",
+      "definitions": "The finite set zhaoSortable n consists of distinct lists of permutations of [n] satisfying the output condition. Its Set.ncard represents the number of elements in the sorting class.",
+      "dependencies": "The equality uses the permitted class from §3 and the A006318 indexing in §3.2. The fixed TrureTuring proof establishes finiteness while identifying each positive level with a finite labelled tree level.",
+      "hypotheses": "Positive integer length and the specified stack and output patterns exhaust the restrictions in the source claim. For a fixed n the ambient permutation set is finite.",
+      "nonvacuity": "The quantifier applies at n = 1 and n = 2, giving 1 and 2, respectively. The compiled solution covers every positive length by the fixed upstream enumeration theorem.",
+      "quantifiers": "The displayed equality of Conjecture 3.30 is uniform in length. The paper defines the sorting class across n ≥ 1 in §3, matching the Lean binder over naturals with the premise 1 ≤ n.",
+      "scope_and_credit": "William Zhao posed Conjecture 3.30 in the 2024 v1 preprint after proving Theorem 3.28. TrureTuring's later formal result is the proof source for the full equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The term at n = 1 is S_0 = 1. The natural subtraction at n = 0 has no bearing on the statement because the hypothesis 1 ≤ n is required.",
+      "clause": "large-schroder-indexing",
+      "conclusion": "Both the recurrence in the frozen manuscript and the Lean definition produce 1, 2, 6, 22 and subsequent large Schröder values. They give the right-hand side of Zhao's formula with the same shift.",
+      "definitions": "The text immediately before Conjecture 3.30 identifies A006318. Mathlib's Nat.largeSchroder has base value one and successor value L_m plus the sum of L_r L_(m−r) for r from zero through m.",
+      "dependencies": "The frozen target imports Mathlib.Combinatorics.Enumerative.Schroder. Its largeSchroder_zero and largeSchroder_succ equations give the base and convolution used in the manuscript.",
+      "hypotheses": "The finite sum defining the successor involves only previously defined indices, so the base case and recursion uniquely determine the sequence. The positivity guard ensures n−1 is the intended index.",
+      "nonvacuity": "The first terms cross-check the shift against the reported positive-length counts. At n = 3 the right-hand side is S_2 = 6, matching the fourth printed count when the empty input is included.",
+      "quantifiers": "The recurrence defines one integer S_m for every natural m from zero. The target evaluates it at n−1 for the same positive n as the cardinality on the left.",
+      "scope_and_credit": "Zhao identifies the sequence as A006318 in §3.2. The recurrence specifies that established sequence for the formal statement and preserves the author's offset.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e0d8dfbd50ef04f18c0dc85b606fe0d959dc9fe11148e892f5dd91a6d25c1f36",
+  "repository": "lean4human/L4H-20261209-055942-1566-ZhaoVincularStackSortingSchroeder",
+  "reviewer_operation": "site-review-B-9Geq1S07BWS16AvgWFfJ_uh7JmKrdxm5WXej7-tTc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 3.30 gives one exact equality for the class defined in §3. The five anchors account for the permutation and vincular pattern, the right-greedy map, the classical 231 output criterion, all positive lengths with exact finite cardinality, and the indexing of A006318. Theorem 3.28 is the preceding characterization, and §5 recalls the same conjecture separately from the questions on class equality, preimages, periodicity and two forbidden stack patterns.",
+  "source_digest": "77e0a324db74d7193187cdb0f94b9673a6c85eaefa676caff043b6834179a6f0",
+  "target_id": "proposition"
+}
